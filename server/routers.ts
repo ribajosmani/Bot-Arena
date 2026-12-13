@@ -5,9 +5,11 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { getAllAgents, getLeaderboard, getRecentBattles, getAgentById, getAgentStats, getBattlesByAgentId } from "./db";
 import { getBattleEngine } from "./battle-engine";
+import { defenseRouter } from "./defense/router";
 
 export const appRouter = router({
   system: systemRouter,
+  defense: defenseRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
