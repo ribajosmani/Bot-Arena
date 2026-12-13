@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'wouter';
 import { trpc } from '@/lib/trpc';
 import { useWebSocket } from '@/_core/hooks/useWebSocket';
 import AgentGrid from '@/components/AgentGrid';
@@ -71,7 +72,8 @@ export default function Dashboard() {
           BOT ARENA
         </h1>
         <p className="text-muted-foreground text-sm md:text-base">
-          {agents.length} agents in cyber warfare • {connected ? '🟢 Connected' : '🔴 Disconnected'}
+          {agents.length} agents in cyber warfare • {connected ? '🟢 Connected' : '🔴 Disconnected'} •{' '}
+          <Link href="/defense" className="text-accent underline">🛡 Shield Defense</Link>
         </p>
       </div>
 
